@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Prova link</title>
+    <style>
+        body { margin: 0; background: #0a1628; color: #fff; text-align: center;
+               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .box { padding: 20px; max-width: 440px; margin: 0 auto; }
+        h1 { font-size: 1.1rem; }
+        #dev { font-size: 1.3rem; font-weight: 700; color: #ff9900; margin: 8px 0 18px; }
+        a.btn { display: block; margin: 14px auto; padding: 18px; border-radius: 10px; font-size: 1.15rem;
+                background: #ff9900; color: #111; font-weight: 700; text-decoration: none; }
+        p { font-size: 0.9rem; opacity: 0.75; }
+        pre { text-align: left; white-space: pre-wrap; word-break: break-all; font-size: 0.7rem;
+              background: rgba(255,255,255,0.08); padding: 10px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>Tocca i pulsanti uno alla volta</h1>
+    <div id="dev"></div>
+    <div id="btns"></div>
+    <p>Segna quali numeri aprono Amazon (app o browser fuori da Instagram).</p>
+    <pre id="ua"></pre>
+</div>
+<script>
+(function () {
+  var tail = 'www.amazon.com/dp/B0HRQB9C7G';
+  var web = 'https://' + tail;
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  var list;
+  if (isAndroid) {
+    list = [
+      ['intent://' + tail + '#Intent;scheme=https;package=com.amazon.mShop.android.shopping;S.browser_fallback_url=' + encodeURIComponent(web) + ';end', false],
+      ['intent://' + tail + '#Intent;scheme=https;package=com.android.chrome;end', false],
+      ['intent://' + tail + '#Intent;scheme=https;action=android.intent.action.VIEW;end', false],
+      [web, true]
+    ];
+  } else {
+    list = [
+      ['x-safari-https://' + tail, false],
+      ['com.amazon.mobile.shopping://' + tail, false],
+      ['com.amazon.mobile.shopping.web://' + tail, false],
+      ['googlechrome://' + tail, false],
+      [web, true]
+    ];
+  }
+  document.getElementById('dev').textContent = isAndroid ? 'ANDROID' : (isIOS ? 'IPHONE' : 'ALTRO');
+  var box = document.getElementById('btns');
+  list.forEach(function (it, i) {
+    var a = document.createElement('a');
+    a.className = 'btn';
+    a.href = it[0];
+    if (it[1]) { a.target = '_blank'; a.rel = 'noopener'; }
+    a.textContent = 'PULSANTE ' + (i + 1);
+    box.appendChild(a);
+  });
+  document.getElementById('ua').textContent = ua;
+})();
+</script>
+</body>
+</html>
